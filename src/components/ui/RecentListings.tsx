@@ -1,38 +1,95 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-
-const recentListings = [
-  {
-    id: 1,
-    title: 'New Apartment in Uttara',
-    price: '৳1.8 Crore',
-    location: 'Uttara, Dhaka',
-    type: 'Apartment',
-    status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-  },
-  {
-    id: 2,
-    title: 'Commercial Space in Motijheel',
-    price: '৳5.2 Crore',
-    location: 'Motijheel, Dhaka',
-    type: 'Commercial',
-    status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
-  },
-  {
-    id: 3,
-    title: 'Land Plot in Bashundhara',
-    price: '৳3.5 Crore',
-    location: 'Bashundhara, Dhaka',
-    type: 'Land',
-    status: 'For Sale',
-    image: 'https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80',
-  },
-];
+import Image from 'next/image';
+import { getAllProperties } from '@/lib/dataService';
+import { Property } from '@/lib/types';
+import { FaBed, FaBath, FaRuler, FaMapMarkerAlt } from 'react-icons/fa';
 
 const RecentListings = () => {
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadRecentListings() {
+      try {
+        // Fetch available properties, sorted by newest first
+        const { data } = await getAllProperties(
+          { 
+            status: ['Available'],
+            priceMin: null,
+            priceMax: null,
+            cities: [],
+            areas: [],
+            propertyTypes: [],
+            squareFeetMin: null,
+            squareFeetMax: null,
+            bedrooms: null,
+            bathrooms: null,
+            searchQuery: ''
+          },
+          'createdAt',
+          'desc'
+        );
+        if (data) {
+          // Take only the first 6 listings
+          setProperties((data as Property[]).slice(0, 6));
+        }
+      } catch (error) {
+        console.error('Error loading recent listings:', error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadRecentListings();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Recent Listings
+            </h2>
+            <p className="mt-4 text-lg text-gray-500">Loading latest properties...</p>
+          </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="bg-gray-100 rounded-lg h-80 animate-pulse" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (properties.length === 0) {
+    return (
+      <div className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+              Recent Listings
+            </h2>
+            <p className="mt-4 text-lg text-gray-500">
+              No properties available at the moment. Check back soon!
+            </p>
+            <div className="mt-8">
+              <Link
+                href="/properties"
+                className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+              >
+                Browse All Properties
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,44 +103,63 @@ const RecentListings = () => {
         </div>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {recentListings.map((listing) => (
-            <div key={listing.id} className="bg-white rounded-lg shadow-lg overflow-hidden">
+          {properties.map((property) => (
+            <Link 
+              key={property.id} 
+              href={`/properties/${property.id}`}
+              className="bg-white rounded-lg shadow-lg overflow-hidden group hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            >
               <div className="relative h-48">
-                <img
-                  className="w-full h-full object-cover"
-                  src={listing.image}
-                  alt={listing.title}
+                <Image
+                  src={property.images[0] || 'https://placehold.co/600x400?text=No+Image'}
+                  alt={property.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <div className="absolute top-4 right-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                  {listing.status}
+                <div className="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  {property.propertyType}
+                </div>
+                <div className="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  {property.status}
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900">{listing.title}</h3>
-                <p className="mt-2 text-gray-500">{listing.location}</p>
-                <div className="mt-4 flex justify-between items-center">
-                  <span className="text-lg font-bold text-blue-600">{listing.price}</span>
-                  <span className="text-sm text-gray-500">{listing.type}</span>
+                <h3 className="text-xl font-semibold text-gray-900 line-clamp-1 group-hover:text-blue-600 transition-colors">
+                  {property.title}
+                </h3>
+                <div className="mt-2 flex items-center gap-1 text-gray-500">
+                  <FaMapMarkerAlt className="text-blue-500 text-sm" />
+                  <span>{property.area}, {property.city}</span>
                 </div>
-                <div className="mt-6">
-                  <Link
-                    href={`/listings/${listing.id}`}
-                    className="w-full flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700"
-                  >
-                    View Details
-                  </Link>
+                <div className="mt-4 flex justify-between items-center">
+                  <span className="text-xl font-bold text-blue-600">{property.price}</span>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-2 text-sm text-gray-500 border-t pt-4">
+                  <div className="flex items-center gap-1">
+                    <FaBed className="text-blue-500" />
+                    <span>{property.bedrooms} Beds</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <FaBath className="text-blue-500" />
+                    <span>{property.bathrooms} Baths</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <FaRuler className="text-blue-500" />
+                    <span>{property.squareFeet} sqft</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
         <div className="mt-12 text-center">
           <Link
-            href="/listings"
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+            href="/properties"
+            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors"
           >
-            View All Listings
+            View All Properties
           </Link>
         </div>
       </div>
@@ -91,4 +167,4 @@ const RecentListings = () => {
   );
 };
 
-export default RecentListings; 
+export default RecentListings;

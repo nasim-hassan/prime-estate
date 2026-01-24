@@ -20,7 +20,120 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+
+## Project Structure
+
+```
+prime-estate/
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.js
+├── package.json
+├── postcss.config.mjs
+├── PROJECT_SETUP.md
+├── README.md
+├── SUPABASE_SCHEMA.sql
+├── SUPABASE_SETUP.md
+├── tsconfig.json
+├── public/
+│   └── ...
+├── src/
+│   ├── middleware.ts
+│   ├── app/
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── about/
+│   │   │   └── page.tsx
+│   │   ├── admin/
+│   │   │   ├── layout.tsx
+│   │   │   ├── page.tsx
+│   │   │   ├── access_control/
+│   │   │   ├── calendar/
+│   │   │   │   └── page.tsx
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx
+│   │   │   ├── master-data/
+│   │   │   │   ├── areas/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── cities/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── projects/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── property-types/
+│   │   │   │   │   └── page.tsx
+│   │   │   ├── properties/
+│   │   │   │   ├── page.tsx
+│   │   │   │   ├── add/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── edit/
+│   │   │   ├── requests/
+│   │   │   │   ├── meeting-requests/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── site-visit-requests/
+│   │   │   │       └── page.tsx
+│   │   ├── api/
+│   │   │   └── contact/
+│   │   │       └── route.ts
+│   │   ├── contact/
+│   │   │   └── page.tsx
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   ├── properties/
+│   │   │   ├── page.tsx
+│   │   │   ├── [id]/
+│   │   │   │   └── page.tsx
+│   │   ├── register/
+│   │   │   └── page.tsx
+│   ├── components/
+│   │   ├── ErrorBoundary.tsx
+│   │   ├── ToastContainer.tsx
+│   │   ├── admin/
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── Table.tsx
+│   │   │   ├── Topbar.tsx
+│   │   │   └── dashboard/
+│   │   │       ├── MeetingOverview.tsx
+│   │   │       ├── SiteVisitOverview.tsx
+│   │   │       └── StatCard.tsx
+│   │   ├── filters/
+│   │   │   ├── BedroomBathroomFilter.tsx
+│   │   │   ├── FilterTags.tsx
+│   │   │   ├── LocationFilter.tsx
+│   │   │   ├── PriceRangeFilter.tsx
+│   │   │   ├── PropertyFilters.tsx
+│   │   │   ├── PropertyTypeFilter.tsx
+│   │   │   └── SquareFeetFilter.tsx
+│   │   ├── layout/
+│   │   │   ├── Footer.tsx
+│   │   │   ├── LayoutWrapper.tsx
+│   │   │   └── Navbar.tsx
+│   │   ├── ui/
+│   │   │   ├── FeaturedProperties.tsx
+│   │   │   ├── Hero.tsx
+│   │   │   ├── PropertyDetailsSection.tsx
+│   │   │   ├── PropertyImageGallery.tsx
+│   │   │   ├── RecentListings.tsx
+│   │   │   ├── RecentSales.tsx
+│   │   │   ├── SimilarProperties.tsx
+│   │   │   ├── Testimonials.tsx
+│   │   │   └── WhyPrimeEstate.tsx
+│   ├── contexts/
+│   │   └── FilterContext.tsx
+│   ├── lib/
+│   │   ├── analyticsService.ts
+│   │   ├── auth.ts
+│   │   ├── dataService.ts
+│   │   ├── filterUtils.ts
+│   │   ├── mockData.ts
+│   │   ├── propertyService.ts
+│   │   ├── supabaseClient.js
+│   │   ├── types.ts
+│   │   ├── validators.ts
+│   │   └── hooks/
+│   │       ├── usePagination.tsx
+│   │       └── useToast.ts
+```
 
 To learn more about Next.js, take a look at the following resources:
 

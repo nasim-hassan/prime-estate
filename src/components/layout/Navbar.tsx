@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 export default function Header() {
@@ -29,10 +30,15 @@ export default function Header() {
         <div className="flex justify-between h-16">
           <div className="flex">
             <div className="flex-shrink-0 flex items-center">
-              <Link href="/" className={`text-2xl font-bold ${
-                isScrolled ? 'text-white' : 'text-blue-600'
-              }`}>
-                PrimeEstate
+              <Link href="/" className="flex items-center">
+                <Image 
+                  src="/prime_estate.png" 
+                  alt="PrimeEstate Logo" 
+                  width={150} 
+                  height={48} 
+                  className="h-12 w-auto"
+                  priority
+                />
               </Link>
             </div>
             <div className="hidden sm:ml-6 sm:flex sm:space-x-8">

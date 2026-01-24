@@ -48,7 +48,7 @@ export default function ContactPage() {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -86,7 +86,7 @@ export default function ContactPage() {
             
             <div className="space-y-8">
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-4">Office Location</h3>
+                <h3 className="text-xl font-semibold mb-4 text-gray-800">Office Location</h3>
                 <div className="space-y-2 text-gray-600">
                   <p>📍 House #123, Road #12</p>
                   <p>Gulshan-2, Dhaka-1212</p>
@@ -95,16 +95,16 @@ export default function ContactPage() {
               </div>
 
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-4">Contact Details</h3>
+                <h3 className="text-xl font-semibold mb-4 text-gray-800">Contact Details</h3>
                 <div className="space-y-2 text-gray-600">
                   <p>📞 Phone: +880 1234-567890</p>
                   <p>📱 Mobile: +880 1712-345678</p>
-                  <p>✉️ Email: info@primeestate.bd</p>
+                  <p>✉️ Email: info@estateconnect.bd</p>
                 </div>
               </div>
 
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-4">Office Hours</h3>
+                <h3 className="text-xl font-semibold mb-4 text-gray-800">Office Hours</h3>
                 <div className="space-y-2 text-gray-600">
                   <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
                   <p>Saturday: 10:00 AM - 4:00 PM</p>
@@ -120,7 +120,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-md">
               {submitStatus === 'success' && (
                 <div className="mb-4 p-4 bg-green-100 text-green-700 rounded-lg">
-                  Thank you for your message! We'll get back to you soon.
+                  Thank you for your message! We&apos;ll get back to you soon.
                 </div>
               )}
               {submitStatus === 'error' && (
@@ -141,7 +141,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-500"
                     placeholder="Enter your full name"
                   />
                 </div>
@@ -157,7 +157,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-500"
                     placeholder="Enter your email address"
                   />
                 </div>
@@ -173,7 +173,7 @@ export default function ContactPage() {
                     required
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-500"
                     placeholder="Enter your phone number"
                   />
                 </div>
@@ -188,7 +188,7 @@ export default function ContactPage() {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-500"
                   >
                     <option value="">Select a subject</option>
                     <option value="property_inquiry">Property Inquiry</option>
@@ -209,7 +209,7 @@ export default function ContactPage() {
                     value={formData.message}
                     onChange={handleChange}
                     rows={4}
-                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-500"
                     placeholder="Enter your message"
                   />
                 </div>

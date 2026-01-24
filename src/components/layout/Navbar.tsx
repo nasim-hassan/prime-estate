@@ -101,26 +101,7 @@ export default function Header() {
             </div>
           </div>
           <div className="hidden sm:ml-6 sm:flex sm:items-center">
-            <Link
-              href="/login"
-              className={`${
-                isScrolled 
-                  ? 'text-gray-300 hover:text-white' 
-                  : 'text-gray-500 hover:text-gray-700'
-              } px-3 py-2 rounded-md text-sm font-medium`}
-            >
-              Login
-            </Link>
-            <Link
-              href="/register"
-              className={`ml-4 ${
-                isScrolled
-                  ? 'bg-white text-black hover:bg-gray-200'
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
-              } px-4 py-2 rounded-md text-sm font-medium transition-colors`}
-            >
-              Register
-            </Link>
+            {/* Login/Register removed - accessible only via direct URL */}
           </div>
           <div className="-mr-2 flex items-center sm:hidden">
             <button
@@ -229,30 +210,7 @@ export default function Header() {
               Contact
             </Link>
           </div>
-          <div className={`pt-4 pb-3 border-t ${isScrolled ? 'border-gray-700' : 'border-gray-200'}`}>
-            <div className="space-y-1">
-              <Link
-                href="/login"
-                className={`block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium ${
-                  isScrolled
-                    ? 'text-gray-300 hover:bg-gray-700 hover:border-gray-300 hover:text-white'
-                    : 'text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700'
-                }`}
-              >
-                Login
-              </Link>
-              <Link
-                href="/register"
-                className={`block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium ${
-                  isScrolled
-                    ? 'text-gray-300 hover:bg-gray-700 hover:border-gray-300 hover:text-white'
-                    : 'text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700'
-                }`}
-              >
-                Register
-              </Link>
-            </div>
-          </div>
+          {/* Login/Register removed from mobile menu - accessible only via direct URL */}
         </div>
       )}
     </header>

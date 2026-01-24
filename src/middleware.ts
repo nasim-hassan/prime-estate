@@ -50,7 +50,7 @@ export async function middleware(request: NextRequest) {
   const isAdminRoute = pathname.startsWith("/admin");
   
   // Login page - redirect to appropriate page if authenticated
-  const isLoginRoute = pathname === "/login";
+  const isLoginRoute = pathname === "/admin/login";
   
   // Register page - always accessible
   const isRegisterRoute = pathname === "/register";
